@@ -43,7 +43,7 @@
   }
   .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
   .brand img { width: 36px; height: 36px; border-radius: 10px; background: #060a08; }
-  .brand span { color: var(--green); }
+  .brand .word em { font-style: normal; color: var(--green); }
   nav { display: flex; gap: 18px; align-items: center; font-size: 14.5px; flex-wrap: wrap; }
   nav a { color: var(--muted); }
   nav a:hover { color: var(--text); }
@@ -127,7 +127,7 @@
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">Zet<span>.</span></a>
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36"><span class="word">Zet<em>.</em></span></a>
     <nav>
       <a class="hide-mobile" href="#features">Features</a>
       <a class="hide-mobile" href="#screenshots">Screenshots</a>
