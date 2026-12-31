@@ -8,7 +8,7 @@
 
 **Download — lite build (smaller):** [Windows](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64-lite.zip) (0.53 GB) · [Linux](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64-lite.zip) (0.48 GB) — **the AI coach does not work in the lite build.** The lite build leaves out the local language model, so the coach notes are not rewritten by AI: you see the plain coach notes built from the board and the Stockfish facts. Everything else works the same.
 
-[All releases](https://github.com/loefkoek/zet-chess/releases) · [Report a bug](https://github.com/loefkoek/zet-chess/issues/new/choose)
+[Website](https://loefkoek.github.io/zet-chess/) · [All releases](https://github.com/loefkoek/zet-chess/releases) · [Report a bug](https://github.com/loefkoek/zet-chess/issues/new/choose)
 
 ![Zet — a short tour of the app: a game on the Play tab with move ratings and accuracy, then the Puzzles and Board editor tabs](screenshots/demo.gif)
 
@@ -284,6 +284,14 @@ scripts/build-brilliant.mjs  Stockfish-verified Brilliant moves pack builder
 - **Move ratings:** own classification logic in `src/review.ts`, powered by two local Stockfish review lanes (fast: 100 ms, one line; deep: 1.0 s, five lines) and a per-move memo cache in `src/useMoveRatings.ts`. The Puzzles tab asks the deep lane for the move type of the puzzle's next solution move (`src/puzzle-rating.ts`), so a puzzle move gets the same label as in the game review.
 - **Brilliant move indicator:** `src/brilliant.ts` reuses the sacrifice check and deep lines of `src/review.ts` to mark the move in blue and explain what the sacrifice wins or mates.
 - **Coach and review:** facts from the engine scores, best lines and the board in `src/coach.ts`, with a static exchange evaluation for hanging pieces in `src/review.ts`; the local AI model Qwen2.5 1.5B Instruct (GGUF, Q4_K_M) through node-llama-cpp in `server/coach-llm.mjs` rewrites the notes only while a review is open, with strict checks against invented claims and a fallback to the plain notes. Everything runs offline; no network access.
+
+## Support Zet
+
+Zet is free and has no ads, accounts or paid version. If it helps your chess:
+
+- **Give the repository a star** (top right on GitHub). Stars help other players find Zet.
+- **Share it** with a chess friend, your club or your favourite chess community.
+- **Report bugs and ideas** in the issues, or send a pull request.
 
 ## Contributing
 

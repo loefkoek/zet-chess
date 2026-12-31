@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zet — a calm, offline chess studio</title>
+<meta name="description" content="Zet is a free, offline chess studio for Windows and Linux: play Stockfish 19, get Chess.com-style move ratings, a game review, a local AI coach and 100,000 offline puzzles. No account, no ads, no internet needed.">
+<meta property="og:title" content="Zet — a calm, offline chess studio">
+<meta property="og:description" content="Play Stockfish 19, get move ratings, review games with a local AI coach, and solve 100,000 offline puzzles. Free and offline for Windows and Linux.">
+<meta property="og:image" content="https://loefkoek.github.io/zet-chess/social-preview.png">
+<meta property="og:url" content="https://loefkoek.github.io/zet-chess/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #0c1210;
+    --panel: #131c18;
+    --panel-2: #18231e;
+    --line: rgba(241, 234, 217, 0.09);
+    --text: #f1ead9;
+    --muted: #9fada5;
+    --green: #8fd48b;
+    --green-deep: #2f6b43;
+    --ivory: #efe6d4;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 18% -8%, rgba(74, 145, 96, 0.22), transparent 60%),
+      radial-gradient(900px 600px at 92% 8%, rgba(143, 212, 139, 0.08), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; background: #060a08; }
+  .brand span { color: var(--green); }
+  nav { display: flex; gap: 18px; align-items: center; font-size: 14.5px; flex-wrap: wrap; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: rgba(143, 212, 139, 0.45); }
+  .btn-primary { background: linear-gradient(180deg, #9bdc96, #79c877); color: #0c1a10; border-color: transparent; }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; padding: 46px 0 30px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); font-weight: 700; margin-bottom: 18px; }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(143, 212, 139, 0.8); }
+  h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--green); }
+  .lead { color: #c8d2cc; font-size: 18px; margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .small { color: var(--muted); font-size: 13.5px; }
+  .small strong { color: #d9e2dc; font-weight: 600; }
+  .hero-shot {
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    background: var(--panel); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  }
+  .hero-shot img { display: block; width: 100%; height: auto; }
+  section { padding: 44px 0; }
+  h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 800; }
+  .section-lead { color: var(--muted); margin: 0 0 28px; max-width: 46em; font-size: 16px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent), var(--panel);
+    border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 17.5px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(143, 212, 139, 0.12); color: var(--green); margin-bottom: 14px; }
+  .card .ico svg { width: 19px; height: 19px; }
+  .shot { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .shots .wide { grid-column: 1 / -1; }
+  .caption { padding: 12px 18px 14px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; background: var(--panel-2); }
+  tr:last-child td { border-bottom: 0; }
+  td.num { white-space: nowrap; }
+  .callout {
+    margin-top: 18px; border: 1px solid rgba(143, 212, 139, 0.32); background: rgba(47, 107, 67, 0.16);
+    border-radius: 14px; padding: 16px 20px; font-size: 14.5px; color: #d7e5da;
+  }
+  .callout strong { color: var(--text); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--panel); }
+  .step b { display: block; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .star-band {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px;
+    background: linear-gradient(120deg, rgba(143, 212, 139, 0.13), rgba(19, 28, 24, 0.9) 55%);
+  }
+  .star-band h2 { margin: 0 0 6px; font-size: 26px; }
+  .star-band p { margin: 0; color: var(--muted); max-width: 42em; }
+  footer { padding: 30px 0 46px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); margin-top: 20px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  code { background: rgba(255, 255, 255, 0.06); padding: 2px 6px; border-radius: 6px; font-size: 0.92em; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 22px; }
+    .features, .steps { grid-template-columns: 1fr 1fr; }
+    .shots { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .features, .steps { grid-template-columns: 1fr; }
+    nav { gap: 12px; font-size: 13.5px; }
+    nav a.hide-mobile { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">Zet<span>.</span></a>
+    <nav>
+      <a class="hide-mobile" href="#features">Features</a>
+      <a class="hide-mobile" href="#screenshots">Screenshots</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/loefkoek/zet-chess" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://github.com/loefkoek/zet-chess/stargazers" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+        Star on GitHub
+      </a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Free · Offline · Windows &amp; Linux</div>
+      <h1>A calm, <em>offline</em> chess studio.</h1>
+      <p class="lead">Play Stockfish 19 at levels 1 to 25, get Chess.com-style ratings for every move, review the whole game, and read coach notes written by a local AI that runs on your own CPU. No account, no subscription, no ads, no internet needed.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          Download for Windows · 1.6 GB
+        </a>
+        <a class="btn" href="https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64-lite.zip">
+          Lite build · 0.53 GB
+        </a>
+        <a class="btn" href="https://github.com/loefkoek/zet-chess/releases">Linux &amp; all releases</a>
+      </div>
+      <p class="small"><strong>Lite build:</strong> 1 GB smaller, without the language model. <strong>The AI coach does not work in the lite build</strong>; the plain coach notes stay. Everything else works the same.</p>
+    </div>
+    <div class="hero-shot">
+      <img src="img/demo.gif" alt="Zet demo: a game against Stockfish with move ratings, then the Puzzles and Board editor tabs">
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a chess trainer needs. Nothing that phones home.</h2>
+    <p class="section-lead">One desktop app for playing, reviewing and training. Every calculation runs on your computer.</p>
+    <div class="features">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 20V9h3v11"/><path d="M14 20V4h3v16"/></svg></div>
+        <h3>Play Stockfish 19</h3>
+        <p>Levels 1 to 25, from a friendly beginner to full-strength Stockfish. Play White or Black, with or without a Chess.com-style clock.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.9L12 3z"/></svg></div>
+        <h3>Move ratings and accuracy</h3>
+        <p>Every move is graded from Brilliant to Blunder, with a colored badge in the move list, a Brilliant move indicator and your accuracy score.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 3 3 4-6"/></svg></div>
+        <h3>Game review</h3>
+        <p>Step through the game from move 1 with an evaluation bar, an evaluation graph and colored arrows for the best move and the move played.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6v1a4 4 0 0 0 8 0v-1a3 3 0 0 0 0-6V8a4 4 0 0 0-4-4z"/><path d="M9 10h.01M15 10h.01M9.5 15h5"/></svg></div>
+        <h3>Local AI coach</h3>
+        <p>A small language model rewrites the chess facts into plain words. Every sentence is checked before it is shown, and nothing leaves your computer. Full build only.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>100,000 offline puzzles</h3>
+        <p>From the Lichess puzzle database, with five tactic cards, an Elo selector, move labels while you solve and your streaks saved locally.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Board editor and marks</h3>
+        <p>Set up any legal position, edit the FEN and play it. Right-click red squares and right-drag arrows, like on Chess.com.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <h2>What it looks like</h2>
+    <p class="section-lead">Three tabs, one calm dark theme, and a board that stays the hero.</p>
+    <div class="shots">
+      <div class="shot wide">
+        <img src="img/play.png" alt="Zet Play tab: a game against Stockfish 19 with move ratings, accuracy and the evaluation panel">
+        <div class="caption">Play: move ratings, accuracy, the evaluation panel and the move list with a badge on every move.</div>
+      </div>
+      <div class="shot">
+        <img src="img/puzzles.png" alt="Zet Puzzles tab: five tactic cards, an Elo selector, puzzle stats and a puzzle on the board">
+        <div class="caption">Puzzles: 100,000 offline puzzles with tactic cards, Elo bands and streaks.</div>
+      </div>
+      <div class="shot">
+        <img src="img/board-editor.png" alt="Zet Board editor: set up any position, edit the FEN and play it against Stockfish">
+        <div class="caption">Board editor: any legal position, castling rights, FEN, and play it against Stockfish.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="section-lead">Unzip the archive and start <code>Zet.exe</code> (Windows) or <code>Zet</code> (Linux). No installation, account or internet connection is needed. The Windows executable is not code-signed, so SmartScreen may warn on the first start.</p>
+    <table>
+      <thead><tr><th>Platform</th><th>Full build (with AI coach)</th><th>Lite build</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Windows x64</td>
+          <td class="num"><a href="https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64.zip">Zet-1.0.0-windows-x64.zip</a> (1.6 GB)</td>
+          <td class="num"><a href="https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64-lite.zip">Zet-1.0.0-windows-x64-lite.zip</a> (0.53 GB)</td>
+        </tr>
+        <tr>
+          <td>Linux x64</td>
+          <td class="num"><a href="https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64.zip">Zet-1.0.0-linux-x64.zip</a> (1.6 GB)</td>
+          <td class="num"><a href="https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64-lite.zip">Zet-1.0.0-linux-x64-lite.zip</a> (0.48 GB)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>The AI coach does not work in the lite build.</strong> The lite build leaves out the language model (about 1.1 GB), so the AI does not rewrite your coach notes and no AI-written sentences appear. You still get the plain coach notes built from the board and the Stockfish facts, plus move ratings, the game review, the Brilliant move indicator, 100,000 puzzles and the board editor.</div>
+    <p class="small" style="margin-top:14px">Checksums are in the <a href="https://github.com/loefkoek/zet-chess/releases/tag/v1.0.0" target="_blank" rel="noopener">release notes</a>. Source code, issues and builds: <a href="https://github.com/loefkoek/zet-chess" target="_blank" rel="noopener">github.com/loefkoek/zet-chess</a>.</p>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2>Build from source</h2>
+    <p class="section-lead">Node.js 20 or newer and npm. The Stockfish binaries and the coach model are not stored in git; <code>npm run assets</code> downloads them and verifies them.</p>
+    <div class="steps">
+      <div class="step"><b>1 · Install</b><p><code>npm install</code> and <code>npm run assets</code> (about 1.2 GB, checked by MD5). Add <code>-- --no-model</code> to skip the model.</p></div>
+      <div class="step"><b>2 · Run</b><p><code>npm run desktop</code> starts the Electron app. <code>npm run dev</code> opens the browser version on localhost:3000.</p></div>
+      <div class="step"><b>3 · Package</b><p><code>npm run package</code> builds the portable folders for Windows and Linux in <code>release/</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="star-band">
+      <div>
+        <h2>Free, open source, GPL-3.0.</h2>
+        <p>No ads, no accounts, no paid version. If Zet helps your chess, give the repository a star or share it with a chess friend.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/loefkoek/zet-chess/stargazers" target="_blank" rel="noopener">Star Zet on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Zet is released under GPL-3.0-or-later. Stockfish 19 (GPL-3.0-or-later) · Qwen2.5 1.5B Instruct (Apache-2.0) · Cburnett pieces (GPLv2+) · Lichess data (CC0).</span>
+    <span><a href="https://github.com/loefkoek/zet-chess" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/loefkoek/zet-chess/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-party notices</a></span>
+  </div>
+</footer>
+</body>
+</html>
