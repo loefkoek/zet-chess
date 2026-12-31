@@ -4,7 +4,13 @@
 [![Latest release](https://img.shields.io/github/v/release/loefkoek/zet-chess)](https://github.com/loefkoek/zet-chess/releases/latest)
 [![CI](https://github.com/loefkoek/zet-chess/actions/workflows/ci.yml/badge.svg)](https://github.com/loefkoek/zet-chess/actions/workflows/ci.yml)
 
-**Download:** [Windows](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64.zip) · [Linux](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64.zip) · [All releases](https://github.com/loefkoek/zet-chess/releases) · [Report a bug](https://github.com/loefkoek/zet-chess/issues/new/choose)
+**Download — full build (with the local AI coach):** [Windows](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64.zip) (1.6 GB) · [Linux](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64.zip) (1.6 GB)
+
+**Download — lite build (smaller):** [Windows](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64-lite.zip) (0.53 GB) · [Linux](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64-lite.zip) (0.48 GB) — **the AI coach does not work in the lite build.** The lite build leaves out the local language model, so the coach notes are not rewritten by AI: you see the plain coach notes built from the board and the Stockfish facts. Everything else works the same.
+
+[All releases](https://github.com/loefkoek/zet-chess/releases) · [Report a bug](https://github.com/loefkoek/zet-chess/issues/new/choose)
+
+![Zet — a short tour of the app: a game on the Play tab with move ratings and accuracy, then the Puzzles and Board editor tabs](screenshots/demo.gif)
 
 A calm, local chess studio. Play against **Stockfish 19** at levels **1 to 25**. Level 25 is Stockfish with no strength limit at all. Every move gets a Chess.com-style rating, from Brilliant to Blunder. A local AI coach — a small language model that runs on your own CPU, offline — reads the board and explains every move in plain words, such as "Your knight on b3 is hanging, so Qxb3 wins it. Nd4 was the better move." or "You sacrificed your rook on h5, and it is checkmate!", and the side panel counts your move labels and your **accuracy score**. You can switch the ratings and notes on or off.
 
@@ -20,14 +26,20 @@ The app has three tabs:
 
 The interface is in English, runs fully on your own computer and needs no internet connection.
 
+![Zet — Play tab: a game against Stockfish 19 with move ratings, accuracy and the evaluation panel](screenshots/play.png)
+
+![Zet — Puzzles tab: five tactic cards, an Elo selector, puzzle stats and a puzzle on the board](screenshots/puzzles.png)
+
+![Zet — Board editor: set up any position, edit the FEN and play it against Stockfish](screenshots/board-editor.png)
+
 ## Ready-made builds
 
-| Platform | Portable folder | Archive |
-| --- | --- | --- |
-| Windows x64 | `Zet.exe` | [`Zet-1.0.0-windows-x64.zip`](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64.zip) (1.6 GB) |
-| Linux x64 | `Zet` | [`Zet-1.0.0-linux-x64.zip`](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64.zip) (1.6 GB) |
+| Platform | Portable folder | Full build | Lite build |
+| --- | --- | --- | --- |
+| Windows x64 | `Zet.exe` | [`Zet-1.0.0-windows-x64.zip`](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64.zip) (1.6 GB) | [`Zet-1.0.0-windows-x64-lite.zip`](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-windows-x64-lite.zip) (0.53 GB) |
+| Linux x64 | `Zet` | [`Zet-1.0.0-linux-x64.zip`](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64.zip) (1.6 GB) | [`Zet-1.0.0-linux-x64-lite.zip`](https://github.com/loefkoek/zet-chess/releases/latest/download/Zet-1.0.0-linux-x64-lite.zip) (0.48 GB) |
 
-Unzip the archive and start `Zet.exe` (Windows) or `Zet` (Linux). Stockfish 19 for the right platform sits next to it in `resources/engine/`. The local coach model is in `resources/coach/` (about 1.1 GB, most of the download); it needs about 1.1 GB of extra memory while it runs. No installation, account or internet connection is needed. The Windows exe is not signed, so Windows SmartScreen may warn on the first start.
+Unzip the archive and start `Zet.exe` (Windows) or `Zet` (Linux). Stockfish 19 for the right platform sits next to it in `resources/engine/`. The **full** build also contains the local coach model in `resources/coach/` (about 1.1 GB, most of the download); it needs about 1.1 GB of extra memory while it runs. The **lite** build leaves the model out, so it is about 1 GB smaller, and **the AI coach does not work**: there is no language model to rewrite the notes, and the coach keeps the plain notes built from the board and the Stockfish facts. Move ratings, the game review, the Brilliant indicator, puzzles and the board editor work the same in both builds. No installation, account or internet connection is needed. The Windows exe is not signed, so Windows SmartScreen may warn on the first start.
 
 ## How to play
 
