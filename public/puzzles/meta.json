@@ -1,0 +1,49 @@
+{
+  "total": 100000,
+  "chunks": [
+    {
+      "name": "chunk-00.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-01.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-02.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-03.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-04.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-05.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-06.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-07.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-08.txt",
+      "count": 10000
+    },
+    {
+      "name": "chunk-09.txt",
+      "count": 10000
+    }
+  ],
+  "source": "Lichess puzzle database (CC0)",
+  "generated": "2026-12-26",
+  "brilliant": 3125,
+  "brilliantFile": "brilliant.txt"
+}

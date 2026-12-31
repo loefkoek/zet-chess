@@ -1,0 +1,50 @@
+name: Bug report
+description: Report something that does not work as expected in Zet.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug. Please fill in as much as you can.
+  - type: input
+    id: version
+    attributes:
+      label: Zet version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: How did you run Zet?
+      options:
+        - Packaged app (Windows)
+        - Packaged app (Linux)
+        - From source (npm run dev or npm run desktop)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11, Ubuntu 24.04, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra information
+      description: A FEN, the moves of the game, a screenshot or an error message.
