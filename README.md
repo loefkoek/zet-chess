@@ -10,6 +10,8 @@
 
 [Website](https://loefkoek.github.io/zet-chess/) · [All releases](https://github.com/loefkoek/zet-chess/releases) · [Report a bug](https://github.com/loefkoek/zet-chess/issues/new/choose)
 
+If Zet is useful to you, a star helps other players find it. ⭐
+
 ![Zet — a short tour of the app: a game on the Play tab with move ratings and accuracy, then the Puzzles and Board editor tabs](screenshots/demo.gif)
 
 A calm, local chess studio. Play against **Stockfish 19** at levels **1 to 25**. Level 25 is Stockfish with no strength limit at all. Every move gets a Chess.com-style rating, from Brilliant to Blunder. A local AI coach — a small language model that runs on your own CPU, offline — reads the board and explains every move in plain words, such as "Your knight on b3 is hanging, so Qxb3 wins it. Nd4 was the better move." or "You sacrificed your rook on h5, and it is checkmate!", and the side panel counts your move labels and your **accuracy score**. You can switch the ratings and notes on or off.
